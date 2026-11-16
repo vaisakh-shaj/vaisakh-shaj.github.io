@@ -4,7 +4,7 @@ title: KLA Part 2 - cut / commented-out material
 published: false
 ---
 
-Archived 2026-11-16 from _posts/2026-09-01-KLA_2.md before removing all HTML comments.
+Archived 2026-11-16 from _posts/2026-11-16-KLA_2.md before removing all HTML comments.
 Each block is preceded by the line number it had in the post.
 
 
