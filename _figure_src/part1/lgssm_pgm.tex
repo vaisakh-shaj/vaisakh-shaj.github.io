@@ -1,0 +1,62 @@
+
+\documentclass[border=8pt, varwidth=32cm]{standalone}
+
+\usepackage{amsmath, amssymb, mathtools, amsfonts}
+\usepackage[dvipsnames, table]{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{bayesnet, decorations.pathmorphing, arrows.meta,
+                calc, positioning, fit, shapes.geometric}
+
+\definecolor{uncred}{RGB}{220,40,40}
+\definecolor{linkblue}{RGB}{30,90,180}
+\definecolor{voiceA}{RGB}{40,90,180}
+\definecolor{voiceB}{RGB}{30,140,80}
+\definecolor{voiceC}{RGB}{180,90,30}
+
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))}%
+}
+
+\begin{document}
+
+\begin{tikzpicture}[node distance=0.85cm, every node/.style={font=\small}]
+  % Latents (3-node window with leading + trailing continuation dots)
+  \node[latent, minimum size=22pt] (z1) {$z_{t{-}1}$};
+  \node[latent, right=of z1, minimum size=22pt] (z2) {$z_t$};
+  \node[latent, right=of z2, minimum size=22pt] (z3) {$z_{t{+}1}$};
+
+  \node[left=0.40cm of z1, font=\normalsize] (zL) {$\cdots$};
+  \node[right=0.40cm of z3, font=\normalsize] (zR) {$\cdots$};
+
+  % Observations
+  \node[obs, below=0.75cm of z1, minimum size=22pt] (o1) {$o_{t{-}1}$};
+  \node[obs, below=0.75cm of z2, minimum size=22pt] (o2) {$o_t$};
+  \node[obs, below=0.75cm of z3, minimum size=22pt] (o3) {$o_{t{+}1}$};
+
+  % Transition edges (with continuation arrows on both ends)
+  \draw[->, >={Latex[length=2mm]}] (zL) -- (z1);
+  \edge {z1} {z2};
+  \edge {z2} {z3};
+  \draw[->, >={Latex[length=2mm]}] (z3) -- (zR);
+
+  % Emission edges
+  \edge {z1} {o1};
+  \edge {z2} {o2};
+  \edge {z3} {o3};
+
+  % Transition conditional (above the z chain, centred over z_t)
+  \node[font=\footnotesize, anchor=south]
+    at ($(z2.north) + (0, 0.25)$)
+    {$p(z_t \mid z_{t-1}) = \mathcal{N}\bigl(A_t\, z_{t-1},\;
+      {\color{uncred}\Sigma^{\mathrm{proc}}_t}\bigr)$};
+
+  % Emission conditional (below the o row, centred under o_t)
+  \node[font=\footnotesize, anchor=north]
+    at ($(o2.south) + (0, -0.20)$)
+    {$p(o_t \mid z_t) = \mathcal{N}\bigl(H_t\, z_t,\;
+      {\color{uncred}\Sigma^{\mathrm{obs}}_t}\bigr)$};
+\end{tikzpicture}
+
+\end{document}

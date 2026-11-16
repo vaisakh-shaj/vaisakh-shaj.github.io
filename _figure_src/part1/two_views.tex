@@ -1,0 +1,197 @@
+
+\documentclass[border=8pt, varwidth=32cm]{standalone}
+
+\usepackage{amsmath, amssymb, mathtools, amsfonts}
+\usepackage[dvipsnames, table]{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{bayesnet, decorations.pathmorphing, arrows.meta,
+                calc, positioning, fit, shapes.geometric}
+
+\definecolor{uncred}{RGB}{220,40,40}
+\definecolor{linkblue}{RGB}{30,90,180}
+\definecolor{voiceA}{RGB}{40,90,180}
+\definecolor{voiceB}{RGB}{30,140,80}
+\definecolor{voiceC}{RGB}{180,90,30}
+
+\pgfmathdeclarefunction{gauss}{2}{%
+  \pgfmathparse{1/(#2*sqrt(2*pi))*exp(-((x-#1)^2)/(2*#2^2))}%
+}
+
+\begin{document}
+\begin{tikzpicture}[every node/.style={font=\small}, >={Latex[length=2.5mm]}]
+
+% =====================================================================
+% TOP FRAME — System (with overhead brace), KF directly below it.
+%             u_t and y_t aligned on same horizontal line through System;
+%             dotted L-branch tapped off y_t into the KF below.
+% =====================================================================
+
+% Optional control input u_t (faded — absent in language modelling)
+\draw[->, thick, gray!50] (2.2, 7.0) -- (4.25, 7.0)
+  node[midway, above, font=\footnotesize, gray!60] {$u_t$ (optional)};
+
+% System block (no "(plant)" label)
+\node[draw, thick, rounded corners=4pt, fill=gray!10,
+      minimum width=4.5cm, minimum height=1.7cm, align=center,
+      font=\small] (sys) at (6.5, 7.0)
+  {\textbf{System}\\[3pt]
+   $z_{t+1} = A\, z_t \;+\; B\, u_t$\\
+   $o_t = H\, z_t + \varepsilon_t$};
+
+% Overhead brace + label above System
+\draw[decorate, decoration={brace, amplitude=6pt, raise=2pt}, thick, gray!70]
+  (sys.north west) -- (sys.north east);
+\node[anchor=south, align=center, font=\small, text width=10cm]
+  at ($(sys.north) + (0, 0.55)$)
+  {\textit{physical dynamical system \;/\; uncertain world \;/\; brain \;/\; etc.}\\[2pt]
+   {\footnotesize $z_t$ = latent system state \;\;\textbar\;\;
+    $o_t$ = observations generated from it, accessible to the observer}};
+
+% y_t arrow OUT of System, continues right on the SAME horizontal line as u_t
+\draw[->, very thick, uncred] (sys.east) -- (13.0, 7.0)
+  node[pos=0.55, above, font=\footnotesize] {$o_t$ (sensory observation)};
+
+% Tap-off junction dot on the y_t line
+\fill[uncred] (10.5, 7.0) circle (2pt);
+
+% Kalman filter block — DIRECTLY BELOW System (same x = 6.5)
+\node[draw, thick, rounded corners=4pt, fill=voiceC!10,
+      minimum width=5.0cm, minimum height=1.5cm, align=center,
+      font=\small] (kf) at (6.5, 4.3)
+  {\textbf{Kalman filter}\\
+   {\footnotesize\textit{(state estimator / observer)}}\\[2pt]
+   {\footnotesize from $o_{1:t}$, infer $\hat z_t \approx z_t$}};
+
+% Dotted L-shape branch: tap → down → left → into KF.north (rounded corners)
+\draw[->, very thick, dotted, uncred, rounded corners=6pt]
+  (10.5, 7.0) -- (10.5, 5.5) -- (6.5, 5.5) -- (kf.north);
+
+% x̂_t output to the right
+\draw[->, very thick, voiceC!70!black] (kf.east) -- ++(2.0, 0)
+  node[right, font=\small, align=left]
+    {{\large $\hat z_t$}\\[2pt]
+     {\footnotesize\itshape state estimate}};
+
+% =====================================================================
+% Meta-question (no ⇕ symbol), then branching arrows BELOW the sentence
+% =====================================================================
+
+% Meta-question label
+\node[font=\normalsize\itshape, gray!40!black] at (6.5, 2.7)
+  {but \emph{what mathematical object} is the filter computing?};
+
+% Single branch origin point BELOW the meta-question (close to it)
+\coordinate (branch) at (6.5, 2.35);
+
+% Anchors for the two view panels
+\coordinate (vAtop) at (3.0, 1.5);
+\coordinate (vBtop) at (10.5, 1.5);
+
+% Branching arrows START at the single point below the question
+\draw[->, thick, gray!60] (branch) to[out=-90, in=90] (vAtop);
+\draw[->, thick, gray!60] (branch) to[out=-90, in=90] (vBtop);
+
+% =====================================================================
+% VIEW 1 — Bayesian PGM (left, compact)
+% =====================================================================
+\begin{scope}[local bounding box=viewA]
+
+  % View label (anchored west, kept to the left)
+  \node[font=\small\bfseries, voiceA, anchor=west] at (-0.5, 1.4)
+    {View 1: \textit{Bayesian PGM}};
+
+  % Latent nodes (compact, ~6cm wide) — using x for state to match prose
+  \node[latent, minimum size=22pt] (z1) at (0.8, 0.0) {$z_{t-1}$};
+  \node[latent, minimum size=22pt] (z2) at (3.0, 0.0) {$z_{t}$};
+  \node[latent, minimum size=22pt] (z3) at (5.2, 0.0) {$z_{t+1}$};
+  % Observation nodes — using y to match prose
+  \node[obs, minimum size=22pt] (o1) at (0.8, -1.5) {$o_{t-1}$};
+  \node[obs, minimum size=22pt] (o2) at (3.0, -1.5) {$o_{t}$};
+  \node[obs, minimum size=22pt] (o3) at (5.2, -1.5) {$o_{t+1}$};
+
+  % Forward (generative) edges
+  \draw[->, thick] (z1) -- (z2);
+  \draw[->, thick] (z2) -- (z3);
+  \draw[->, thick] (z1) -- (o1);
+  \draw[->, thick] (z2) -- (o2);
+  \draw[->, thick] (z3) -- (o3);
+
+  % Backward (inference) dashed arrows
+  \draw[dashed, ->, voiceA, thick, bend left=40] (o1) to (z1);
+  \draw[dashed, ->, voiceA, thick, bend left=40] (o2) to (z2);
+  \draw[dashed, ->, voiceA, thick, bend left=40] (o3) to (z3);
+
+  % Equation below the panel
+  \node[font=\footnotesize, align=center, voiceA!60!black]
+    at (3.0, -2.6)
+    {$\hat z_t = \mathbb{E}[z_t \mid o_{1:t}]$\\[2pt]
+     \itshape posterior over the latent (back-arrows = inference)};
+\end{scope}
+
+% =====================================================================
+% VIEW 2 — Hilbert space orthogonal projection (right, compact)
+% =====================================================================
+\begin{scope}[local bounding box=viewB]
+
+  % View label — two lines, "Kalman (1960)" on new line
+  \node[font=\small\bfseries, voiceB, anchor=west, align=left] at (8.0, 1.2)
+    {View 2: \textit{Orthogonal projection}\\
+     {\footnotesize\textit{(Kalman 1960)}}};
+
+  % Plane parallelogram (subspace H_t) — extended further to the right
+  \fill[voiceB!10, draw=voiceB!70, thick]
+      (8.0, -1.3) -- (13.8, -1.3) -- (14.8, -0.6) -- (9.0, -0.6) -- cycle;
+
+  % Plane label below the plane
+  \node[font=\footnotesize, voiceB!50!black, anchor=north]
+    at (11.4, -1.35)
+    {$\mathcal{H}_t = \overline{\mathrm{span}}\{o_1, \ldots, o_t\}$};
+
+  % A few observation dots on the plane (spread across the wider plane)
+  \fill[gray!70] (9.4, -1.05) circle (1.4pt)
+    node[font=\tiny, gray!40!black, above=1pt] {$o_1$};
+  \fill[gray!70] (10.2, -0.85) circle (1.4pt)
+    node[font=\tiny, gray!40!black, above=1pt] {$o_2$};
+  \fill[gray!70] (13.4, -0.85) circle (1.4pt)
+    node[font=\tiny, gray!40!black, above=1pt] {$o_t$};
+
+  % Projection foot in the plane (shifted right)
+  \coordinate (xhat) at (12.0, -0.95);
+  % True latent x_t — perpendicular above the plane
+  \coordinate (xt)   at (12.0, 0.7);
+  % Origin for the vectors
+  \coordinate (orig) at (8.5, -1.2);
+
+  % Vector to x_t (true latent)
+  \draw[->, very thick, voiceB!50!black] (orig) -- (xt)
+    node[pos=0.5, above left=-2pt and -1pt, font=\small] {$z_t$};
+
+  % Vector to x̂_t (projection / shadow)
+  \draw[->, very thick, uncred] (orig) -- (xhat)
+    node[pos=0.55, below=1pt, font=\small] {$\hat z_t$};
+
+  % Innovation — perpendicular from x̂_t up to x_t
+  \draw[thick, dashed, gray!50!black] (xhat) -- (xt)
+    node[midway, right=2pt, font=\footnotesize, align=left]
+         {$z_t - \hat z_t$\\[-1pt] $\perp \mathcal{H}_t$};
+
+  % Right-angle marker at the foot
+  \draw[thin, gray!50!black]
+    ($(xhat) + (-0.18, 0.0)$) -- ($(xhat) + (-0.18, 0.18)$)
+                              -- ($(xhat) + ( 0.0,  0.18)$);
+
+  % Endpoint dots
+  \fill[uncred]          (xhat) circle (1.8pt);
+  \fill[voiceB!50!black] (xt)   circle (1.8pt);
+
+  % Equation below the panel
+  \node[font=\footnotesize, align=center, voiceB!60!black]
+    at (11.4, -2.6)
+    {$\hat z_t = \Pi_{\mathcal{H}_t}(z_t)$\\[2pt]
+     \itshape projection of the latent onto the past (residual $\perp$ past)};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
