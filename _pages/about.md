@@ -32,7 +32,7 @@ My [doctoral thesis](https://arxiv.org/abs/2404.16078) focussed on building "Wor
     {% include figure.html path="assets/img/ResearchTheme.jpg" class="img-fluid rounded z-depth-1" %}
 </div>
 
-My research sits at the intersection of Deep Learning, Probabilistic Modelling and Control Theory. My current focus is on **efficient sequence models**: linear-attention and state-space architectures grounded in probabilistic filtering, aiming for LLMs that are **efficient, controllable and open**.
+My research interests and expertise lie at the intersection of Deep Learning, Probabilistic Modelling, and Control Theory. My current goal is to build **scalable** neural network models grounded in probabilistic and control theoretic principles. Currently, my application focus is on building **efficient, controllable, and safe** large language models (LLMs) and intelligent agents.
 
 I remain curious about Hierarchical Modelling, Long-Horizon Reasoning/Control, and Learning under Non-Stationarity (Meta/Continual Learning).
 
