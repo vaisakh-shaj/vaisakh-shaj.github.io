@@ -18,7 +18,7 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true  # includes social icons at the bottom of the page
 ---
 
-Welcome to my personal website. I am a Postdoctoral Researcher in Machine Learning at the [University of Edinburgh](https://www.ed.ac.uk/) and a member of the [Science of Fundamental AI Research (SOFAIR) Lab](https://www.sofair.uk/), a UK national AI research lab led by UCL with Oxford, Cambridge and Edinburgh. At SOFAIR I work on **efficient AI architectures**: models that are cheaper to train and run on widely available hardware, built and released in the open.
+Welcome to my personal website. I am a Postdoctoral Researcher in Machine Learning at the [University of Edinburgh](https://www.ed.ac.uk/) and a member of the [Science of Fundamental AI Research (SOFAIR) Lab](https://www.sofair.uk/), a UK national AI research lab led by UCL with Oxford, Cambridge and Edinburgh. At SOFAIR I work on **efficient AI architectures** and on **open-sourcing AI research**, making capable models cheaper to train and run on widely available hardware.
 
 I continue to work with [Prof Amos Storkey](https://homepages.inf.ed.ac.uk/amos/), and collaborate with [Prof Mirella Lapata](https://homepages.inf.ed.ac.uk/mlap/), [Prof Ivan Titov](https://ivan-titov.org/) and [Prof Frank Keller](https://homepages.inf.ed.ac.uk/keller/) at Edinburgh NLP.
 
