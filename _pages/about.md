@@ -22,9 +22,15 @@ Welcome to my personal website. I am a Postdoctoral Researcher in Machine Learni
 
 I continue to work with [Prof Amos Storkey](https://homepages.inf.ed.ac.uk/amos/), and collaborate with [Prof Mirella Lapata](https://homepages.inf.ed.ac.uk/mlap/), [Prof Ivan Titov](https://ivan-titov.org/) and [Prof Frank Keller](https://homepages.inf.ed.ac.uk/keller/) at Edinburgh NLP.
 
-I did my PhD in Machine Learning For Control under [Prof Gerhard Neumann](https://alr.anthropomatik.kit.edu/21_65.php) at the [ALR Lab](https://alr.anthropomatik.kit.edu/index.php), Karlsruhe Institute Of Technology. Before that I was a Data Scientist at the cybersecurity firm McAfee (Intel Security). Previously I worked with Intel for 2 years. I hold a post graduate degree in [Machine Learning and Computing](https://www.iist.ac.in/academic-programme/m-tech-machine-learning-and-computing?mode=detail) from the [Indian Institute of Space Science and Technology](https://www.iist.ac.in/).
+## Bio
 
-My [doctoral thesis](https://arxiv.org/abs/2404.16078) focussed on building "World models With Hierarchical Temporal Abstractions" based on probabilistic and Bayesian principles.
+- **2026 - now:** Member, [SOFAIR Lab](https://www.sofair.uk/)
+- **2024 - now:** Postdoctoral Researcher, University of Edinburgh, with [Prof Amos Storkey](https://homepages.inf.ed.ac.uk/amos/)
+- **2019 - 2024:** PhD in Machine Learning for Control, [ALR Lab](https://alr.anthropomatik.kit.edu/index.php), Karlsruhe Institute of Technology, with [Prof Gerhard Neumann](https://alr.anthropomatik.kit.edu/21_65.php). Thesis: [World Models with Hierarchical Temporal Abstractions](https://arxiv.org/abs/2404.16078)
+- **2018 - 2019:** Research Assistant, Indian Institute of Science, Bangalore
+- **2017 - 2018:** Data Scientist, McAfee (Intel Security)
+- **2015 - 2017:** Researcher and Graduate Intern, Intel
+- **2014 - 2016:** M.Tech in [Machine Learning and Computing](https://www.iist.ac.in/academic-programme/m-tech-machine-learning-and-computing?mode=detail), [Indian Institute of Space Science and Technology](https://www.iist.ac.in/)
 
 ## Research
 
