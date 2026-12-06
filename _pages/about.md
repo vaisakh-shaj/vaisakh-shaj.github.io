@@ -24,13 +24,9 @@ I continue to work with [Prof Amos Storkey](https://homepages.inf.ed.ac.uk/amos/
 
 ## Bio
 
-- **2026 - now:** Member, [SOFAIR Lab](https://www.sofair.uk/)
-- **2024 - now:** Postdoctoral Researcher, University of Edinburgh, with [Prof Amos Storkey](https://homepages.inf.ed.ac.uk/amos/)
-- **2019 - 2024:** PhD in Machine Learning for Control, [ALR Lab](https://alr.anthropomatik.kit.edu/index.php), Karlsruhe Institute of Technology, with [Prof Gerhard Neumann](https://alr.anthropomatik.kit.edu/21_65.php). Thesis: [World Models with Hierarchical Temporal Abstractions](https://arxiv.org/abs/2404.16078)
-- **2018 - 2019:** Research Assistant, Indian Institute of Science, Bangalore
-- **2017 - 2018:** Data Scientist, McAfee (Intel Security)
-- **2015 - 2017:** Researcher and Graduate Intern, Intel
-- **2014 - 2016:** M.Tech in [Machine Learning and Computing](https://www.iist.ac.in/academic-programme/m-tech-machine-learning-and-computing?mode=detail), [Indian Institute of Space Science and Technology](https://www.iist.ac.in/)
+I did my PhD in Machine Learning for Control under [Prof Gerhard Neumann](https://alr.anthropomatik.kit.edu/21_65.php) at the [ALR Lab](https://alr.anthropomatik.kit.edu/index.php), Karlsruhe Institute of Technology. My [doctoral thesis](https://arxiv.org/abs/2404.16078) focussed on building "World Models with Hierarchical Temporal Abstractions" based on probabilistic and Bayesian principles.
+
+Before that I was a Research Assistant at the Indian Institute of Science, Bangalore, a Data Scientist at the cybersecurity firm McAfee (Intel Security), and a researcher at Intel for 2 years. I hold a postgraduate degree in [Machine Learning and Computing](https://www.iist.ac.in/academic-programme/m-tech-machine-learning-and-computing?mode=detail) from the [Indian Institute of Space Science and Technology](https://www.iist.ac.in/).
 
 ## Research
 
